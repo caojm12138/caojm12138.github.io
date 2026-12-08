@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>caojm12138 的个人主页</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background: #f8f7f2;
+      color: #232e2c;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    main {
+      width: min(100%, 44rem);
+      border-top: 2px solid #316455;
+      padding-block: clamp(2rem, 7vw, 4rem);
+    }
+
+    p {
+      margin: 0;
+      color: #46655a;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+    }
+
+    h1 {
+      margin: 0.4em 0 0.65em;
+      font-family: "Baskervville", Georgia, serif;
+      font-size: clamp(2.5rem, 9vw, 5.75rem);
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+    }
+
+    a {
+      display: inline-block;
+      padding-block: 0.6rem;
+      color: #235746;
+      text-underline-offset: 0.3em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p>个人主页</p>
+    <h1>caojm12138</h1>
+    <nav aria-label="GitHub 链接">
+      <a href="https://github.com/caojm12138">GitHub 个人资料</a>
+      <a href="https://github.com/caojm12138?tab=repositories">查看公开项目</a>
+    </nav>
+  </main>
+</body>
+</html>
