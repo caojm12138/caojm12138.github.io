@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Obsidian GSync 登录回跳</title>
+<main>
+<h1>Obsidian GSync 登录回跳</h1>
+<p id="status">请从 Obsidian 的 GSync 设置发起 Google 登录。</p>
+<a id="return" hidden>返回 Obsidian</a>
+</main>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const state = params.get('state');
+  const code = params.get('code');
+  const error = params.get('error');
+  if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+  if (!state || (!code && !error)) return;
+  const output = new URLSearchParams();
+  const marker = state.indexOf('~');
+  if (marker >= 0) {
+    try {
+      const encoded = state.slice(marker + 1).replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+      const vault = new TextDecoder().decode(bytes);
+      if (vault) output.set('vault', vault);
+    } catch {}
+  }
+  output.set('state', state);
+  if (code) output.set('code', code);
+  if (error) output.set('error', error);
+  const href = 'obsidian://gsync-auth?' + output.toString().replace(/\+/g, '%20');
+  const link = document.getElementById('return');
+  link.href = href;
+  link.hidden = false;
+  document.getElementById('status').textContent = '若没有自动打开 Obsidian，请点击下方链接。';
+  setTimeout(() => { location.href = href; }, 300);
+})();
+</script>
+</html>
